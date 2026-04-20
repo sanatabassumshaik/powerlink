@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - PowerLink Rural</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        /* Navbar Styles */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .logo span {
+            background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #2c3e50;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #f39c12;
+        }
+
+        /* Login Container */
+        .login-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 100px 20px;
+        }
+
+        .login-card {
+            background: white;
+            border-radius: 20px;
+            padding: 45px;
+            width: 100%;
+            max-width: 480px;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+            animation: slideUp 0.5s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .login-header i {
+            font-size: 60px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+        }
+
+        .login-header h2 {
+            font-size: 1.8rem;
+            color: #1a2a3a;
+            margin-bottom: 8px;
+        }
+
+        .login-header p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* Login Tabs */
+        .login-tabs {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 30px;
+            background: #f0f2f5;
+            padding: 5px;
+            border-radius: 50px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .tab-btn i {
+            font-size: 1.1rem;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(243, 156, 18, 0.3);
+        }
+
+        .tab-btn:not(.active):hover {
+            background: rgba(243, 156, 18, 0.1);
+        }
+
+        /* Form Styles */
+        .input-group {
+            display: flex;
+            align-items: center;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            padding: 0 18px;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .input-group:hover {
+            border-color: #f39c12;
+        }
+
+        .input-group:focus-within {
+            border-color: #f39c12;
+            box-shadow: 0 0 0 3px rgba(243, 156, 18, 0.1);
+        }
+
+        .input-group i {
+            color: #999;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+        }
+
+        .input-group:focus-within i {
+            color: #f39c12;
+        }
+
+        .input-group input {
+            border: none;
+            padding: 16px 12px;
+            width: 100%;
+            outline: none;
+            font-size: 1rem;
+            font-family: 'Inter', sans-serif;
+            background: transparent;
+        }
+
+        /* Password Field with Toggle */
+        .password-wrapper {
+            position: relative;
+            width: 100%;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #999;
+            background: none;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .toggle-password:hover {
+            color: #f39c12;
+        }
+
+        /* Login Button */
+        .btn-login {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-weight: 800;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(243, 156, 18, 0.3);
+        }
+
+        .btn-login:active {
+            transform: translateY(0);
+        }
+
+        /* Demo Credentials */
+        .demo-credentials {
+            background: linear-gradient(135deg, #fef5e7 0%, #fff8f0 100%);
+            padding: 18px;
+            border-radius: 12px;
+            margin: 25px 0;
+            border-left: 4px solid #f39c12;
+        }
+
+        .demo-credentials p {
+            margin: 8px 0;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .demo-credentials i {
+            color: #f39c12;
+            width: 20px;
+        }
+
+        .demo-credentials strong {
+            color: #1a2a3a;
+        }
+
+        .demo-badge {
+            display: inline-block;
+            background: #f39c12;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            margin-left: 8px;
+        }
+
+        /* Error Message */
+        .error-message {
+            color: #e74c3c;
+            margin-top: 15px;
+            text-align: center;
+            font-size: 0.9rem;
+            padding: 12px;
+            background: #fee;
+            border-radius: 10px;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+            animation: shake 0.5s ease;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        /* Success Message */
+        .success-message {
+            color: #27ae60;
+            margin-top: 15px;
+            text-align: center;
+            font-size: 0.9rem;
+            padding: 12px;
+            background: #e8f8f5;
+            border-radius: 10px;
+            display: none;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        /* Additional Links */
+        .login-footer {
+            text-align: center;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .login-footer a {
+            color: #f39c12;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .login-footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        .footer {
+            background: #1a2a3a;
+            color: #ecf0f1;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 0;
+        }
+
+        /* Loading Spinner */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid white;
+            border-radius: 50%;
+            border-top-color: transparent;
+            animation: spin 0.6s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .login-card {
+                padding: 30px 25px;
+            }
+            
+            .login-header h2 {
+                font-size: 1.5rem;
+            }
+            
+            .tab-btn {
+                padding: 10px;
+                font-size: 0.9rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">PowerLink <span>Rural</span></div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="solutions.html">Solutions</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="ideas.html">Ideas</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="login-container">
+        <div class="login-card">
+            <div class="login-header">
+                <i class="fas fa-plug"></i>
+                <h2>Welcome Back</h2>
+                <p>Login to access your dashboard and manage power issues</p>
+            </div>
+            
+            <!-- Login Tabs -->
+            <div class="login-tabs">
+                <button class="tab-btn active" data-role="user">
+                    <i class="fas fa-user"></i> User Login
+                </button>
+                <button class="tab-btn" data-role="admin">
+                    <i class="fas fa-user-shield"></i> Admin Login
+                </button>
+            </div>
+
+            <!-- Login Form -->
+            <form id="loginForm">
+                <div class="input-group">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" id="email" placeholder="Email Address" required autocomplete="email">
+                </div>
+                
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <div class="password-wrapper">
+                        <input type="password" id="password" placeholder="Password" required autocomplete="current-password">
+                        <button type="button" class="toggle-password" onclick="togglePassword()">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Dynamic Demo Credentials -->
+                <div class="demo-credentials" id="demoCreds">
+                    <p><i class="fas fa-info-circle"></i> <strong>Demo User Credentials:</strong></p>
+                    <p><i class="fas fa-envelope"></i> Email: user@powerlink.com</p>
+                    <p><i class="fas fa-key"></i> Password: user123 <span class="demo-badge">Demo</span></p>
+                    <hr style="margin: 10px 0; border-color: #e0e0e0;">
+                    <p><i class="fas fa-user-shield"></i> <strong>Admin Access:</strong> Switch to Admin tab above</p>
+                </div>
+
+                <button type="submit" class="btn-login" id="loginBtn">
+                    <i class="fas fa-arrow-right-to-bracket"></i> Login
+                </button>
+            </form>
+
+            <div id="errorMsg" class="error-message"></div>
+            <div id="successMsg" class="success-message"></div>
+
+            <div class="login-footer">
+                <a href="index.html"><i class="fas fa-home"></i> Back to Home</a>
+                &nbsp;|&nbsp;
+                <a href="contact.html"><i class="fas fa-headset"></i> Need Help?</a>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 PowerLink Rural. Empowering rural communities with reliable electricity.</p>
+            <p><i class="fas fa-phone"></i> Helpline: 1800-123-4567 | <i class="fas fa-envelope"></i> support@powerlinkrural.org</p>
+        </div>
+    </footer>
+
+    <script>
+        // User database
+        const usersDatabase = {
+            users: [
+                {
+                    id: 'user_001',
+                    name: 'Rajesh Kumar',
+                    email: 'user@powerlink.com',
+                    password: 'user123',
+                    role: 'user',
+                    village: 'Ramnagar',
+                    phone: '9876543210',
+                    avatar: '👨'
+                },
+                {
+                    id: 'user_002',
+                    name: 'Meera Devi',
+                    email: 'meera@powerlink.com',
+                    password: 'meera123',
+                    role: 'user',
+                    village: 'Shantipur',
+                    phone: '9876543211',
+                    avatar: '👩'
+                },
+                {
+                    id: 'user_003',
+                    name: 'Suresh Patil',
+                    email: 'suresh@powerlink.com',
+                    password: 'suresh123',
+                    role: 'user',
+                    village: 'Gopalpur',
+                    phone: '9876543212',
+                    avatar: '👨'
+                }
+            ],
+            admins: [
+                {
+                    id: 'admin_001',
+                    name: 'Admin User',
+                    email: 'admin@powerlink.com',
+                    password: 'admin123',
+                    role: 'admin',
+                    department: 'Electricity Board',
+                    phone: '18001234567',
+                    avatar: '👨‍💼'
+                },
+                {
+                    id: 'admin_002',
+                    name: 'Power Department',
+                    email: 'powerdept@powerlink.com',
+                    password: 'power123',
+                    role: 'admin',
+                    department: 'Power Distribution',
+                    phone: '18001234568',
+                    avatar: '👩‍💼'
+                }
+            ]
+        };
+
+        let selectedRole = 'user';
+
+        // Tab switching
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Update active tab
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                // Update selected role
+                selectedRole = btn.getAttribute('data-role');
+                
+                // Update demo credentials display
+                const demoDiv = document.getElementById('demoCreds');
+                if (selectedRole === 'admin') {
+                    demoDiv.innerHTML = `
+                        <p><i class="fas fa-info-circle"></i> <strong>Demo Admin Credentials:</strong></p>
+                        <p><i class="fas fa-envelope"></i> Email: admin@powerlink.com</p>
+                        <p><i class="fas fa-key"></i> Password: admin123 <span class="demo-badge">Demo</span></p>
+                        <hr style="margin: 10px 0; border-color: #e0e0e0;">
+                        <p><i class="fas fa-building"></i> Also try: powerdept@powerlink.com / power123</p>
+                    `;
+                } else {
+                    demoDiv.innerHTML = `
+                        <p><i class="fas fa-info-circle"></i> <strong>Demo User Credentials:</strong></p>
+                        <p><i class="fas fa-envelope"></i> Email: user@powerlink.com</p>
+                        <p><i class="fas fa-key"></i> Password: user123 <span class="demo-badge">Demo</span></p>
+                        <hr style="margin: 10px 0; border-color: #e0e0e0;">
+                        <p><i class="fas fa-users"></i> Also try: meera@powerlink.com / meera123</p>
+                        <p><i class="fas fa-users"></i> Or: suresh@powerlink.com / suresh123</p>
+                        <p><i class="fas fa-user-shield"></i> <strong>Admin Access:</strong> Switch to Admin tab above</p>
+                    `;
+                }
+                
+                // Clear any previous error messages
+                hideError();
+            });
+        });
+
+        // Toggle password visibility
+        function togglePassword() {
+            const passwordInput = document.getElementById('password');
+            const toggleBtn = document.querySelector('.toggle-password i');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                toggleBtn.classList.remove('fa-eye');
+                toggleBtn.classList.add('fa-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                toggleBtn.classList.remove('fa-eye-slash');
+                toggleBtn.classList.add('fa-eye');
+            }
+        }
+
+        // Show error message
+        function showError(message) {
+            const errorDiv = document.getElementById('errorMsg');
+            errorDiv.textContent = message;
+            errorDiv.classList.add('show');
+            
+            // Auto hide after 5 seconds
+            setTimeout(() => {
+                hideError();
+            }, 5000);
+        }
+
+        function hideError() {
+            const errorDiv = document.getElementById('errorMsg');
+            errorDiv.classList.remove('show');
+        }
+
+        function showSuccess(message) {
+            const successDiv = document.getElementById('successMsg');
+            successDiv.textContent = message;
+            successDiv.classList.add('show');
+            
+            setTimeout(() => {
+                successDiv.classList.remove('show');
+            }, 3000);
+        }
+
+        // Show loading state
+        function setLoading(isLoading) {
+            const loginBtn = document.getElementById('loginBtn');
+            if (isLoading) {
+                loginBtn.innerHTML = '<span class="loading"></span> Logging in...';
+                loginBtn.disabled = true;
+            } else {
+                loginBtn.innerHTML = '<i class="fas fa-arrow-right-to-bracket"></i> Login';
+                loginBtn.disabled = false;
+            }
+        }
+
+        // Validate email format
+        function isValidEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+
+        // Login function
+        async function handleLogin(event) {
+            event.preventDefault();
+            
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+            
+            // Validation
+            if (!email || !password) {
+                showError('Please enter both email and password');
+                return;
+            }
+            
+            if (!isValidEmail(email)) {
+                showError('Please enter a valid email address');
+                return;
+            }
+            
+            setLoading(true);
+            
+            // Simulate network delay
+            await new Promise(resolve => setTimeout(resolve, 800));
+            
+            // Find user based on role
+            let user = null;
+            
+            if (selectedRole === 'admin') {
+                user = usersDatabase.admins.find(admin => 
+                    admin.email.toLowerCase() === email.toLowerCase() && 
+                    admin.password === password
+                );
+            } else {
+                user = usersDatabase.users.find(user => 
+                    user.email.toLowerCase() === email.toLowerCase() && 
+                    user.password === password
+                );
+            }
+            
+            if (!user) {
+                setLoading(false);
+                showError(`Invalid ${selectedRole} credentials. Please check your email and password.`);
+                return;
+            }
+            
+            // Store user session
+            const sessionData = {
+                id: user.id,
+                name: user.name,
+                email: user.email,
+                role: user.role,
+                avatar: user.avatar,
+                loginTime: new Date().toISOString()
+            };
+            
+            // Add role-specific data
+            if (user.role === 'user') {
+                sessionData.village = user.village;
+                sessionData.phone = user.phone;
+            } else {
+                sessionData.department = user.department;
+                sessionData.phone = user.phone;
+            }
+            
+            localStorage.setItem('powerlink_current_user', JSON.stringify(sessionData));
+            
+            // Record login history
+            const loginHistory = JSON.parse(localStorage.getItem('login_history')) || [];
+            loginHistory.push({
+                userId: user.id,
+                email: user.email,
+                role: user.role,
+                timestamp: new Date().toISOString(),
+                ip: 'client'
+            });
+            localStorage.setItem('login_history', JSON.stringify(loginHistory.slice(-50)));
+            
+            showSuccess(`Welcome back, ${user.name}! Redirecting...`);
+            
+            // Redirect based on role
+            setTimeout(() => {
+                if (user.role === 'admin') {
+                    window.location.href = 'dashboard-admin.html';
+                } else {
+                    window.location.href = 'dashboard-user.html';
+                }
+            }, 1500);
+        }
+
+        // Check if already logged in
+        function checkExistingSession() {
+            const currentUser = JSON.parse(localStorage.getItem('powerlink_current_user'));
+            if (currentUser) {
+                // Redirect to appropriate dashboard
+                if (currentUser.role === 'admin') {
+                    window.location.href = 'dashboard-admin.html';
+                } else {
+                    window.location.href = 'dashboard-user.html';
+                }
+            }
+        }
+
+        // Add keyboard support (Enter key)
+        document.getElementById('loginForm').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                handleLogin(e);
+            }
+        });
+
+        // Form submission
+        document.getElementById('loginForm').addEventListener('submit', handleLogin);
+        
+        // Check existing session on page load
+        checkExistingSession();
+        
+        // Add floating label effects
+        const inputs = document.querySelectorAll('.input-group input');
+        inputs.forEach(input => {
+            input.addEventListener('focus', () => {
+                input.parentElement.style.transform = 'scale(1.01)';
+            });
+            input.addEventListener('blur', () => {
+                input.parentElement.style.transform = 'scale(1)';
+            });
+        });
+        
+        // Clear error when typing
+        document.getElementById('email').addEventListener('input', hideError);
+        document.getElementById('password').addEventListener('input', hideError);
+        
+        // Add welcome message for returning users
+        const lastLogout = localStorage.getItem('last_logout_time');
+        if (lastLogout) {
+            const logoutTime = new Date(parseInt(lastLogout));
+            const now = new Date();
+            const diffMinutes = Math.floor((now - logoutTime) / 60000);
+            if (diffMinutes < 5) {
+                showSuccess('You have been successfully logged out. Welcome back!');
+            }
+            localStorage.removeItem('last_logout_time');
+        }
+    </script>
+</body>
+</html>

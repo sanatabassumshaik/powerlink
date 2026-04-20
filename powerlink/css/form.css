@@ -1,0 +1,7 @@
+.form-container { max-width: 700px; margin: 100px auto 60px; padding: 0 20px; }
+.form-card { background: white; border-radius: 20px; padding: 40px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); }
+.form-group { margin-bottom: 25px; }
+.form-group label { display: block; margin-bottom: 8px; font-weight: 600; color: #2c3e50; }
+.form-group input, .form-group select, .form-group textarea { width: 100%; padding: 12px 15px; border: 1px solid #ddd; border-radius: 10px; font-family: inherit; }
+.btn-submit { background: #f39c12; color: white; border: none; padding: 14px 30px; border-radius: 10px; font-weight: 700; cursor: pointer; width: 100%; }
+.success-message { background: #d4edda; color: #155724; padding: 12px; border-radius: 8px; margin-top: 20px; text-align: center; }

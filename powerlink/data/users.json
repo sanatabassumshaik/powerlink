@@ -1,0 +1,86 @@
+{
+  "users": [
+    {
+      "id": "user1",
+      "name": "Rajesh Kumar",
+      "email": "rajesh.kumar@example.com",
+      "password": "user123",
+      "role": "user",
+      "phone": "9876543210",
+      "village": "Ramnagar",
+      "district": "North District",
+      "createdAt": "2024-01-01T00:00:00.000Z",
+      "isActive": true,
+      "totalReports": 2,
+      "totalIdeas": 1
+    },
+    {
+      "id": "user2",
+      "name": "Meera Devi",
+      "email": "meera.devi@example.com",
+      "password": "user123",
+      "role": "user",
+      "phone": "9876543211",
+      "village": "Shantipur",
+      "district": "North District",
+      "createdAt": "2024-01-02T00:00:00.000Z",
+      "isActive": true,
+      "totalReports": 2,
+      "totalIdeas": 1
+    },
+    {
+      "id": "user3",
+      "name": "Suresh Patil",
+      "email": "suresh.patil@example.com",
+      "password": "user123",
+      "role": "user",
+      "phone": "9876543212",
+      "village": "Gopalpur",
+      "district": "South District",
+      "createdAt": "2024-01-03T00:00:00.000Z",
+      "isActive": true,
+      "totalReports": 2,
+      "totalIdeas": 0
+    },
+    {
+      "id": "user4",
+      "name": "Anita Sharma",
+      "email": "anita.sharma@example.com",
+      "password": "user123",
+      "role": "user",
+      "phone": "9876543213",
+      "village": "Green Park",
+      "district": "East District",
+      "createdAt": "2024-01-04T00:00:00.000Z",
+      "isActive": true,
+      "totalReports": 1,
+      "totalIdeas": 0
+    },
+    {
+      "id": "user5",
+      "name": "Vikram Singh",
+      "email": "vikram.singh@example.com",
+      "password": "user123",
+      "role": "user",
+      "phone": "9876543214",
+      "village": "Nehru Nagar",
+      "district": "West District",
+      "createdAt": "2024-01-05T00:00:00.000Z",
+      "isActive": true,
+      "totalReports": 1,
+      "totalIdeas": 0
+    },
+    {
+      "id": "admin1",
+      "name": "Admin User",
+      "email": "admin@powerlink.com",
+      "password": "admin123",
+      "role": "admin",
+      "phone": "18001234567",
+      "department": "Electricity Board",
+      "createdAt": "2024-01-01T00:00:00.000Z",
+      "isActive": true,
+      "permissions": ["manage_users", "manage_issues", "manage_ideas", "view_analytics"]
+    }
+  ]
+}
